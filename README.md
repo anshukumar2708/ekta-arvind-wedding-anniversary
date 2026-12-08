@@ -23,7 +23,7 @@ npm run build && npm start   # production
 To swap a photo, replace the file (same name) and update its `width`/`height` in the matching list so the masonry and lightbox keep the right shape. To add one, drop the file in and add an entry to the list.
 
 ### Share preview (Open Graph)
-`app/opengraph-image.jpg` and `app/twitter-image.jpg` (1200×630) are the cards shown when the link is shared on WhatsApp, Facebook, X, LinkedIn and others. Alt text is in the matching `.alt.txt` files.
+`public/og-image.jpg` (1200×630, keep it under 300 KB for WhatsApp) is the card shown when the link is shared on WhatsApp, Facebook, X, LinkedIn and others. It is linked from `app/layout.tsx` with a plain URL (no query string), which WhatsApp needs.
 The preview image needs the site's full live address: `siteUrl` in `lib/content.ts` (https://ekta-arvind-wedding-anniversary.vercel.app). Change it if the domain changes, or override it with the `NEXT_PUBLIC_SITE_URL` environment variable.
 
 ### Music
