@@ -60,7 +60,7 @@ export function WeddingRasams() {
           <div
             role="tablist"
             aria-label="Wedding rituals"
-            className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-3 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:justify-center sm:gap-3 sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden"
+            className="flex flex-wrap justify-center gap-2 sm:gap-3"
           >
             {tabs.map((t) => {
               const on = t.id === active;
@@ -71,7 +71,7 @@ export function WeddingRasams() {
                   aria-selected={on}
                   onClick={() => select(t.id)}
                   className={cn(
-                    "relative shrink-0 rounded-full border px-4 py-2 text-left transition-colors duration-300 sm:px-5",
+                    "relative rounded-full border px-3.5 py-1.5 text-left transition-colors duration-300 sm:px-5 sm:py-2",
                     on ? "border-gold/60 text-night" : "border-rose/25 text-blush/85 hover:border-rose/60 hover:text-white",
                   )}
                 >
@@ -84,7 +84,7 @@ export function WeddingRasams() {
                     />
                   )}
                   <span className="relative flex items-baseline gap-2 whitespace-nowrap">
-                    <span className="text-sm font-medium tracking-wide">{t.label}</span>
+                    <span className="text-[0.8rem] font-medium tracking-wide sm:text-sm">{t.label}</span>
                     <span className={cn("text-[0.7rem]", on ? "text-night/70" : "text-gold-light/70")}>{t.count}</span>
                   </span>
                 </button>

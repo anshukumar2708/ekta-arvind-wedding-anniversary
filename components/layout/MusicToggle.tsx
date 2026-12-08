@@ -17,9 +17,10 @@ export function MusicToggle() {
       initial={{ opacity: 0, y: 30, scale: 0.8 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ delay: 1.2, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed bottom-5 right-5 z-[110] sm:bottom-8 sm:right-8"
+      className="fixed bottom-5 left-5 z-[110] sm:bottom-8 sm:left-8"
     >
       <button
+        data-audio-choice
         onClick={toggleMute}
         aria-pressed={!on}
         aria-label={on ? "Mute music and sounds" : "Unmute music and sounds"}

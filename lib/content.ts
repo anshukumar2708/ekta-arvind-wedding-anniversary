@@ -34,7 +34,6 @@ const img = (file: string, width: number, height: number, alt: string, focus?: s
 
 export const photos = {
   hero: img("hero.jpg", 853, 1280, `${coupleNames} in wedding garlands`, "50% 22%"),
-  romance: img("romance-bg.jpg", 1280, 853, "The wedding stage"),
   finale: img("finale.jpg", 1167, 1280, `${coupleNames} — forever together`, "50% 8%"),
 };
 
@@ -45,7 +44,6 @@ export const navSections: NavSection[] = [
   { id: "gallery", label: "Memories" },
   { id: "together", label: "Six Years" },
   { id: "celebrate", label: "Celebrate" },
-  { id: "promise", label: "Our Promise" },
   { id: "wishes", label: "Wishes Wall" },
   { id: "forever", label: "Forever" },
 ];
@@ -147,20 +145,46 @@ export const yearMoments: YearMoment[] = [
   { year: 6, caption: "Forever us", photo: img("journey-7.jpg", 885, 1280, "Together among the trees", "50% 45%") },
 ];
 
+export const readyWishes: { label: string; message: string }[] = [
+  {
+    label: "Lifetime of love 💕",
+    message: `Happy 6th anniversary, ${couple.partnerOne} & ${couple.partnerTwo}! Wishing you a lifetime of love, laughter and endless togetherness.`,
+  },
+  {
+    label: "Made for each other 💑",
+    message: "Six years and you still look at each other like it's the very first day. Truly made for each other — happy anniversary!",
+  },
+  {
+    label: "God bless you both 🙏",
+    message: "May God bless your beautiful jodi with health, happiness and prosperity. Happy wedding anniversary!",
+  },
+  {
+    label: "Shubh varshgaanth 🌸",
+    message: "Shaadi ki saalgirah ki dher saari shubhkaamnayein! Aapki jodi hamesha salamat rahe aur pyaar yun hi badhta rahe. ❤️",
+  },
+  {
+    label: "Here's to many more 🥂",
+    message: "Cheers to six wonderful years — and to sixty more! May every year bring you closer than the last.",
+  },
+  {
+    label: "Couple goals ✨",
+    message: "You two are the definition of couple goals. Thank you for showing us what real love looks like. Happy anniversary!",
+  },
+  {
+    label: "Forever & always ♾️",
+    message: "From the seven pheras to six beautiful years — may your love story keep getting sweeter, forever and always.",
+  },
+  {
+    label: "Stay blessed 💐",
+    message: "Wishing the most adorable couple a very happy anniversary. Stay blessed, stay happy and keep smiling together!",
+  },
+];
+
 export const celebration = {
   heading: "Cheers to Six Beautiful Years",
   wish: "May your love keep growing brighter, your laughter louder, and your hearts ever closer.",
   button: "Celebrate Our Love",
 };
-
-export const promiseLines: string[] = [
-  "Six years ago, two hearts said yes.",
-  "Every sunrise since has been a little warmer,",
-  "every storm a little softer —",
-  "because we faced it hand in hand.",
-  "Here’s to the love we’ve built,",
-  "and to every forever still waiting for us.",
-];
 
 export const seedWishes: Wish[] = [
   {
@@ -169,20 +193,6 @@ export const seedWishes: Wish[] = [
     message: "Six years of watching you two grow together has been our greatest joy. Stay blessed, always.",
     createdAt: "2026-12-08T06:00:00.000Z",
     hearts: 12,
-  },
-  {
-    id: "seed-2",
-    name: "Neha & Arjun",
-    message: "Couple goals, forever! Happy anniversary to the sweetest pair we know. ❤️",
-    createdAt: "2026-12-08T07:30:00.000Z",
-    hearts: 8,
-  },
-  {
-    id: "seed-3",
-    name: "Your Best Friend",
-    message: "From the wedding dance floor to today — you still look at each other the same way. Happy 6th!",
-    createdAt: "2026-12-08T08:15:00.000Z",
-    hearts: 5,
   },
 ];
 

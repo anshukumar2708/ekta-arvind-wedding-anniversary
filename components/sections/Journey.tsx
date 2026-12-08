@@ -35,7 +35,7 @@ export function Journey() {
         <SectionHeading
           id="journey-title"
           eyebrow="Chapter One"
-          title="Our Beautiful Journey"
+          title="Beautiful Journey"
           subtitle="From the day we said yes, to every yes since."
         />
 

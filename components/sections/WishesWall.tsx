@@ -1,6 +1,6 @@
 "use client";
 
-import { Heart, Loader2, Send } from "lucide-react";
+import { Heart, Loader2, Send, Sparkles } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useId, useRef, useState, type FormEvent } from "react";
 import { FloatingHearts } from "@/components/effects/FloatingHearts";
@@ -10,6 +10,7 @@ import { GlowButton } from "@/components/ui/GlowButton";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { useWishes } from "@/hooks/useWishes";
+import { readyWishes } from "@/lib/content";
 import type { NewWish, Wish } from "@/lib/types";
 import { EASE_LUXE, cn } from "@/lib/utils";
 import { WISH_LIMITS, validateWish } from "@/lib/wishes/repository";
@@ -32,7 +33,7 @@ export function WishesWall() {
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading
           id="wishes-title"
-          eyebrow="Chapter Six"
+          eyebrow="Chapter Five"
           title="Anniversary Wishes Wall"
           subtitle="Leave a little love note for the happy couple."
         />
@@ -126,7 +127,7 @@ function WishForm({ onSubmit }: { onSubmit: (w: NewWish) => Promise<Wish> }) {
             maxLength={WISH_LIMITS.name}
             value={values.name}
             onChange={(e) => setValues((v) => ({ ...v, name: e.target.value }))}
-            placeholder="e.g. Riya & Karan"
+            placeholder="e.g. Arya & Arunoday"
             aria-invalid={!!errors.name}
             aria-describedby={errors.name ? `${formId}-name-err` : undefined}
             className={cn(field, errors.name && "border-love")}
@@ -136,6 +137,40 @@ function WishForm({ onSubmit }: { onSubmit: (w: NewWish) => Promise<Wish> }) {
               {errors.name}
             </p>
           )}
+        </div>
+
+        <div>
+          <p id={`${formId}-ready`} className="mb-3 flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-gold-light/80">
+            <Sparkles className="h-3.5 w-3.5" aria-hidden />
+            Pick a ready wish
+          </p>
+          <div role="group" aria-labelledby={`${formId}-ready`} className="flex flex-wrap gap-2">
+            {readyWishes.map((w) => {
+              const selected = values.message === w.message;
+              return (
+                <motion.button
+                  key={w.label}
+                  type="button"
+                  whileTap={{ scale: 0.94 }}
+                  aria-pressed={selected}
+                  title={w.message}
+                  onClick={() => {
+                    setValues((v) => ({ ...v, message: w.message }));
+                    setErrors((e) => ({ ...e, message: undefined }));
+                  }}
+                  className={cn(
+                    "rounded-full border px-3.5 py-1.5 text-[0.8rem] transition-all duration-300",
+                    selected
+                      ? "border-gold/70 bg-gradient-to-r from-gold-light via-gold to-gold-light font-medium text-night shadow-[0_0_20px_rgb(212_175_55/0.4)]"
+                      : "border-rose/25 bg-night/30 text-blush/85 hover:border-rose/60 hover:text-white",
+                  )}
+                >
+                  {w.label}
+                </motion.button>
+              );
+            })}
+          </div>
+          <p className="mt-2.5 text-xs text-blush/45">Tap one to fill your wish — you can still edit it before posting.</p>
         </div>
 
         <div>

@@ -29,8 +29,8 @@ function fadeVolume(el: HTMLAudioElement, to: number, ms: number, done?: () => v
   const start = performance.now();
   const tick = (now: number) => {
     if (fades.get(el) !== id) return;
-    const t = Math.min(1, (now - start) / ms);
-    el.volume = from + (to - from) * t;
+    const t = Math.min(1, Math.max(0, (now - start) / ms));
+    el.volume = Math.min(1, Math.max(0, from + (to - from) * t));
     if (t < 1) requestAnimationFrame(tick);
     else done?.();
   };

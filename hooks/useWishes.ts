@@ -5,8 +5,8 @@ import { seedWishes } from "@/lib/content";
 import type { NewWish, Wish } from "@/lib/types";
 import { LocalStorageWishRepository, type WishRepository } from "@/lib/wishes/repository";
 
-const STORAGE_KEY = "ekta-pravin:wishes:v1";
-const HEARTED_KEY = "ekta-pravin:hearted:v1";
+const STORAGE_KEY = "ekta-arvind:wishes:v2";
+const HEARTED_KEY = "ekta-arvind:hearted:v2";
 
 export function useWishes(repository?: WishRepository) {
   const repo = useMemo(
