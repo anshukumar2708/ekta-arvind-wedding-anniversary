@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Great_Vibes, Jost } from "next/font/google";
 import { Providers } from "@/components/providers/Providers";
-import { couple, coupleNames } from "@/lib/content";
+import { couple, coupleNames, siteUrl } from "@/lib/content";
 import { formatLongDate } from "@/lib/utils";
 import "./globals.css";
 
@@ -19,10 +19,17 @@ const title = `Happy 6th Wedding Anniversary · ${coupleNames}`;
 const description = `Celebrating six years of love — married ${formatLongDate(couple.weddingDate)}, celebrating ${formatLongDate(couple.anniversaryDate)}.`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? siteUrl),
   title,
   description,
-  openGraph: { title, description, type: "website", images: ["/images/photos/hero.jpg"] },
+  openGraph: {
+    title,
+    description,
+    url: "/",
+    siteName: coupleNames,
+    locale: "en_IN",
+    type: "website",
+  },
   twitter: { card: "summary_large_image", title, description },
   icons: {
     icon: "data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>❤️</text></svg>",

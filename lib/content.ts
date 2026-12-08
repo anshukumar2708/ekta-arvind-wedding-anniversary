@@ -16,6 +16,8 @@ export const couple: CoupleInfo = {
   yearsTogether: 6,
 };
 
+export const siteUrl = "https://ekta-arvind-wedding-anniversary.vercel.app";
+
 export const coupleNames = `${couple.partnerOne} & ${couple.partnerTwo}`;
 
 export const music = {
